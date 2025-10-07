@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>効果音ボタン2個＋カウンター</title>
+    <!-- フォント読み込み -->
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Stick&display=family=BIZ+UDPGothic:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* ボタン共通スタイル */
+        button {
+            padding: 15px 30px;
+            font-size: 24px;
+            margin: 10px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* ボタン1専用フォントと色 */
+        #soundButton1 {
+            background-color: #1dd1a1;
+            font-family: 'Stick', sans-serif;
+        }
+
+        /* ボタン2専用フォントと色 */
+        #soundButton2 {
+            background-color: #eb6ea0;
+            font-family: 'Kosugi Maru', sans-serif;
+        }
+
+        #counters {
+            margin-top: 30px;
+            font-size: 20px;
+            font-family: 'BIZ UDPGothic', sans-serif; /* カウンターは統一 */
+        }
+    </style>
+</head>
+<body>
+    <button id="soundButton1">モヤッと</button>
+    <button id="soundButton2">スッキリ</button>
+
+    <div id="counters">
+        音1クリック: <span id="count1">0</span><br>
+        音2クリック: <span id="count2">0</span>
+    </div>
+
+    <script>
+        const soundFiles = {
+            button1: 'moyatto.wav', // ボタン1用の音
+            button2: 'sukkiri.wav'  // ボタン2用の音
+        };
+
+        let count1 = 0;
+        let count2 = 0;
+
+        document.getElementById('soundButton1').addEventListener('click', () => {
+            const sound = new Audio(soundFiles.button1);
+            sound.play();
+            count1++;
+            document.getElementById('count1').textContent = count1;
+        });
+
+        document.getElementById('soundButton2').addEventListener('click', () => {
+            const sound = new Audio(soundFiles.button2);
+            sound.play();
+            count2++;
+            document.getElementById('count2').textContent = count2;
+        });
+    </script>
+</body>
+</html>
